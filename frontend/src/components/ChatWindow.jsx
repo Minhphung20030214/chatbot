@@ -17,7 +17,7 @@ function ChatWindow({ messages, isStreaming, onSuggestionClick }) {
       <div className="chat-window">
         <div className="welcome-screen">
           <div className="welcome-icon"><Bot size={40} /></div>
-          <h2>AI Chatbot</h2>
+          <h2>TrungHieuVipProLuxury</h2>
           <p>Xin chào! Tôi là trợ lý AI. Hãy hỏi tôi bất cứ điều gì bạn muốn biết.</p>
           <div className="welcome-suggestions">
             <div className="suggestion-card" onClick={() => onSuggestionClick('Giải thích machine learning cho người mới bắt đầu')}>

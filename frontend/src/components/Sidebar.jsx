@@ -16,7 +16,7 @@ function Sidebar({
         <div className="sidebar-header">
           <div className="sidebar-logo">
             <div className="logo-icon"><Bot size={20} /></div>
-            <h1>AI Chat</h1>
+            <h1>TrungHieuVipProLuxury</h1>
           </div>
           <button className="new-chat-btn" onClick={onNewChat} id="new-chat-btn">
             <Plus size={16} /> Cuộc trò chuyện mới

@@ -44,8 +44,7 @@ function App() {
             <Menu size={20} />
           </button>
           <div className="chat-header-info">
-            <h2>Spring AI</h2>
-            <p>Powered by Gemini + Spring Boot</p>
+            <h2>TrungHieuVipProLuxury</h2>
           </div>
         </div>
 
