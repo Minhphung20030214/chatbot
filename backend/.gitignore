@@ -1,0 +1,15 @@
+# Maven Build
+target/
+
+# Sensitive local configurations containing API keys
+src/main/resources/application-local.yml
+.env
+*.local
+
+# IDE directories
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log

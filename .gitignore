@@ -1,0 +1,12 @@
+# IDEs
+.idea/
+.vscode/
+
+# Local configuration files (containing API Keys)
+**/application-local.yml
+.env
+*.local
+
+# System Files
+.DS_Store
+Thumbs.db

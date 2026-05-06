@@ -1,7 +1,10 @@
 spring:
+  profiles:
+    group:
+      default: local
   ai:
     openai:
-      api-key: ${GEMINI_API_KEY:AIzaSyBDhqPbk9762OS5kAgYl-OgWmJTt5hFxYU}
+      api-key: ${GEMINI_API_KEY:your_gemini_api_key_placeholder}
       base-url: https://generativelanguage.googleapis.com/v1beta/openai/
       chat:
         options:
