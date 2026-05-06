@@ -1,4 +1,4 @@
-import { Plus, MessageSquare, X, Bot } from 'lucide-react';
+import { Bot, MessageSquare, Plus, X } from 'lucide-react';
 
 function Sidebar({
   conversations,
@@ -16,7 +16,7 @@ function Sidebar({
         <div className="sidebar-header">
           <div className="sidebar-logo">
             <div className="logo-icon"><Bot size={20} /></div>
-            <h1>TrungHieuVipProLuxury</h1>
+            <h1>CHATBOT_AI</h1>
           </div>
           <button className="new-chat-btn" onClick={onNewChat} id="new-chat-btn">
             <Plus size={16} /> Cuộc trò chuyện mới
@@ -48,7 +48,7 @@ function Sidebar({
             </div>
           ))}
           {conversations.length === 0 && (
-            <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 'var(--font-size-sm)' }}>
+            <div className="empty-conversations">
               Chưa có cuộc trò chuyện nào
             </div>
           )}

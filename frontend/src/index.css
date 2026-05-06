@@ -5,29 +5,30 @@
    ============================================ */
 
 :root {
-  /* --- Color Palette (Zinc Dark Premium) --- */
-  --bg-primary: #09090b;       /* Zinc 950 - Deep black-gray */
-  --bg-secondary: #0c0c0e;     /* Slightly darker for sidebar */
-  --bg-tertiary: #18181b;      /* Zinc 900 */
-  --bg-surface: #18181b;       /* Zinc 900 */
-  --bg-surface-hover: #27272a; /* Zinc 800 */
-  --bg-input: #09090b;
+  /* --- Color Palette --- */
+  --bg-primary: #0a0d12;
+  --bg-secondary: #0d1118;
+  --bg-tertiary: #151a23;
+  --bg-surface: #171c25;
+  --bg-surface-hover: #202735;
+  --bg-input: #111720;
 
-  --accent-primary: #ffffff;
-  --accent-secondary: #e4e4e7; /* Zinc 200 */
-  --accent-gradient: #ffffff;
-  --accent-glow: rgba(255, 255, 255, 0.03);
+  --accent-primary: #67e8f9;
+  --accent-secondary: #a7f3d0;
+  --accent-warm: #f9a8d4;
+  --accent-gradient: linear-gradient(135deg, #67e8f9 0%, #a7f3d0 55%, #f9a8d4 100%);
+  --accent-glow: rgba(103, 232, 249, 0.18);
 
-  --text-primary: #f4f4f5;     /* Zinc 100 - soft white */
-  --text-secondary: #a1a1aa;   /* Zinc 400 - soft gray */
-  --text-tertiary: #71717a;    /* Zinc 500 - muted gray */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #8492a6;
   --text-inverse: #09090b;
 
-  --border-color: #27272a;     /* Zinc 800 */
-  --border-active: #52525b;    /* Zinc 600 */
+  --border-color: rgba(148, 163, 184, 0.18);
+  --border-active: rgba(103, 232, 249, 0.42);
 
-  --user-bubble: #18181b;      /* Zinc 900 */
-  --bot-bubble: transparent;   /* Clean flat transparent bot bubbles */
+  --user-bubble: #18212d;
+  --bot-bubble: transparent;
 
   --success: #ffffff;
   --warning: #a1a1aa;

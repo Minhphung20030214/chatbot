@@ -43,14 +43,11 @@ function App() {
           <button className="menu-toggle" onClick={() => setSidebarOpen(true)} id="menu-toggle">
             <Menu size={20} />
           </button>
-          <div className="chat-header-info">
-            <h2>TrungHieuVipProLuxury</h2>
-          </div>
+          <div className="chat-header-info" />
         </div>
 
         <ChatWindow
           messages={messages}
-          isStreaming={isStreaming}
           onSuggestionClick={handleSuggestionClick}
         />
 

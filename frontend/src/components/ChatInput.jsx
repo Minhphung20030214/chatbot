@@ -1,6 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
-
-import { Square, ArrowUp } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUp, Square } from 'lucide-react';
 
 function ChatInput({ onSend, onStop, isStreaming }) {
   const [input, setInput] = useState('');

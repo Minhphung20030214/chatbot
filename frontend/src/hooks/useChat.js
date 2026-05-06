@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 const API_BASE = '/api';
@@ -12,11 +12,6 @@ export function useChat() {
     return saved ? JSON.parse(saved) : [];
   });
   const abortControllerRef = useRef(null);
-
-  const saveConversations = useCallback((convs) => {
-    setConversations(convs);
-    localStorage.setItem('chatbot-conversations', JSON.stringify(convs));
-  }, []);
 
   const sendMessage = useCallback(async (content) => {
     if (!content.trim() || isStreaming) return;
@@ -41,6 +36,7 @@ export function useChat() {
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    let fullContent = '';
 
     try {
       const response = await fetch(`${API_BASE}/chat/stream`, {
@@ -59,22 +55,20 @@ export function useChat() {
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let fullContent = '';
 
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
 
         const chunk = decoder.decode(value, { stream: true });
-        // Parse SSE data lines
         const lines = chunk.split('\n');
+
         for (const line of lines) {
           if (line.startsWith('data:')) {
             const data = line.slice(5);
             if (data.trim() === '[DONE]') continue;
             fullContent += data;
           } else if (line.trim() && !line.startsWith(':')) {
-            // Plain text chunk (non-SSE format)
             fullContent += line;
           }
         }
@@ -86,38 +80,37 @@ export function useChat() {
         ));
       }
 
-      // Finalize message
       setMessages(prev => prev.map(msg =>
         msg.id === assistantMessage.id
           ? { ...msg, content: fullContent, isStreaming: false }
           : msg
       ));
 
-      // Update conversation list
       const title = content.trim().slice(0, 40) + (content.length > 40 ? '...' : '');
       setConversations(prev => {
         const exists = prev.find(c => c.id === conversationId);
         let updated;
+
         if (exists) {
           updated = prev.map(c => c.id === conversationId ? { ...c, title, updatedAt: new Date().toISOString() } : c);
         } else {
           updated = [{ id: conversationId, title, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }, ...prev];
         }
+
         localStorage.setItem('chatbot-conversations', JSON.stringify(updated));
         return updated;
       });
-
     } catch (error) {
       if (error.name === 'AbortError') {
         setMessages(prev => prev.map(msg =>
           msg.id === assistantMessage.id
-            ? { ...msg, content: fullContent || '⏹ Đã dừng tạo phản hồi.', isStreaming: false }
+            ? { ...msg, content: fullContent || 'Đã dừng tạo phản hồi.', isStreaming: false }
             : msg
         ));
       } else {
         setMessages(prev => prev.map(msg =>
           msg.id === assistantMessage.id
-            ? { ...msg, content: `❌ Lỗi: ${error.message}`, isStreaming: false }
+            ? { ...msg, content: `Lỗi: ${error.message}`, isStreaming: false }
             : msg
         ));
       }
@@ -155,6 +148,7 @@ export function useChat() {
       localStorage.setItem('chatbot-conversations', JSON.stringify(updated));
       return updated;
     });
+
     if (id === conversationId) {
       newChat();
     }
