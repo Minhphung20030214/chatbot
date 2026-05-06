@@ -1,0 +1,6 @@
+com\chatbot\config\ChatClientConfig.class
+com\chatbot\dto\ChatResponse.class
+com\chatbot\ChatbotApplication.class
+com\chatbot\dto\ChatRequest.class
+com\chatbot\controller\ChatController.class
+com\chatbot\config\WebConfig.class

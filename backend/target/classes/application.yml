@@ -1,0 +1,10 @@
+spring:
+  ai:
+    openai:
+      api-key: ${GEMINI_API_KEY:AIzaSyBDhqPbk9762OS5kAgYl-OgWmJTt5hFxYU}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai/
+      chat:
+        options:
+          model: gemini-3-flash-preview
+server:
+  port: 8080
